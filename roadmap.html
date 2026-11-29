@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap: DBS Bank transformation, Crawl/Walk/Run</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F4; --card:#FFFFFF; --ink:#1D2633; --muted:#5A6472; --rule:#D8DCD4; --soft:#EDEFEA;
+  --crawl:#2D5D7B; --walk:#2F8A7A; --run:#7A4EA3;
+  --crawl-t:#E4ECF2; --walk-t:#E2F1EE; --run-t:#EEE7F5;
+  --ok:#2E7D4F; --warn:#A8670E; --bad:#B3261E; --none:#8A93A0;
+  --ok-t:#E3F1E8; --warn-t:#F8EDDA; --bad-t:#F7E1DF;
+  --focus:#1F6FEB;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;
+  font-variant-numeric:tabular-nums;font-stretch:100%}
+a{color:var(--crawl);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-stretch:72%;line-height:1.05;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:750}
+h2{font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.35rem}
+p{margin:0 0 1rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.prose{max-width:68ch}
+.lede{font-size:1.2rem;color:var(--muted);max-width:60ch;margin-top:1rem}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+
+/* site bar */
+.bar{border-bottom:1px solid var(--rule);background:var(--card)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.brand-mark{display:inline-flex;gap:3px}
+.brand-mark i{display:block;width:9px;height:22px;border-radius:5px}
+.brand-mark i:nth-child(1){background:var(--crawl)}.brand-mark i:nth-child(2){background:var(--walk);height:16px;align-self:end}.brand-mark i:nth-child(3){background:var(--run);height:10px;align-self:end}
+.brand small{font-weight:500;color:var(--muted);margin-left:.15rem}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);padding:.45rem .75rem;border-radius:6px;font-weight:550}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+
+/* chips */
+.id{display:inline-flex;align-items:center;justify-content:center;min-width:2.1rem;height:1.5rem;padding:0 .4rem;border-radius:999px;
+  font-weight:700;font-size:.8rem;color:#fff;font-stretch:90%}
+.id.c{background:var(--crawl)}.id.w{background:var(--walk)}.id.r{background:var(--run)}.id.d{background:var(--ink)}.id.m{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tag{display:inline-block;font-size:.75rem;font-weight:650;padding:.1rem .5rem;border-radius:4px;background:var(--soft);color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:.35rem;font-weight:650;font-size:.85rem}
+.status::before{content:"";width:.7rem;height:.7rem;display:inline-block}
+.status.ok{color:var(--ok)}.status.ok::before{background:var(--ok);border-radius:50%}
+.status.warn{color:var(--warn)}.status.warn::before{background:var(--warn);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.status.bad{color:var(--bad)}.status.bad::before{background:var(--bad)}
+.status.none{color:var(--none)}.status.none::before{border:2px solid var(--none);border-radius:50%;width:.6rem;height:.6rem}
+
+/* tables */
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--rule)}
+thead th{font-size:.85rem;color:var(--muted);font-weight:650;border-bottom:2px solid var(--ink)}
+
+section{padding:3rem 0}
+section+section{border-top:1px solid var(--rule)}
+.foot{border-top:1px solid var(--rule);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.875rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .bar .nav,.noprint{display:none!important}
+  body{background:#fff}
+  section{padding:1.2rem 0;break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>DBS transformation roadmap <small>Group 6</small></a>
+  <nav class="nav" aria-label="Project pages"><a href="index.html">About us</a><a href="roadmap.html" aria-current="page">Roadmap</a><a href="raci.html">Decision rights (RACI)</a><a href="dashboard.html">QBR dashboard</a></nav>
+</div></header>
+<main>
+<style>
+.hero{padding:3rem 0 1.5rem}
+.test{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.6rem 0 1rem}
+.test p{margin:0 .4rem 0 0;font-weight:600}
+.test button{font:inherit;font-weight:650;font-size:.9rem;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+  padding:.45rem .85rem;border-radius:999px;cursor:pointer}
+.test button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.test-out{min-height:1.6rem;font-weight:600;color:var(--bad);margin:0 0 .5rem}
+
+/* the line map */
+.map-scroll{overflow-x:auto;padding-bottom:.5rem}
+.map{position:relative;display:grid;min-width:980px;
+  grid-template-columns:150px 1fr 120px 1fr 120px 1fr;grid-template-rows:auto repeat(3,auto);row-gap:22px}
+.phase-h{grid-row:1;padding:.7rem .9rem;border-radius:10px 10px 0 0;color:#fff}
+.phase-h b{display:block;font-size:1.5rem;font-stretch:72%;line-height:1}
+.phase-h span{font-size:.85rem;opacity:.9}
+.ph-c{grid-column:2;background:var(--crawl)}.ph-w{grid-column:4;background:var(--walk)}.ph-r{grid-column:6;background:var(--run)}
+.lane-l{grid-column:1;align-self:center;font-weight:650;font-stretch:85%;color:var(--muted);padding-right:1rem;line-height:1.25}
+.lane-l::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:var(--rule);margin-bottom:.45rem}
+.stn{position:relative;z-index:2;background:var(--card);border:1.5px solid var(--rule);border-left:6px solid;border-radius:10px;
+  padding:.8rem .9rem .85rem;transition:opacity .25s,filter .25s}
+.stn.c{border-left-color:var(--crawl)}.stn.w{border-left-color:var(--walk)}.stn.r{border-left-color:var(--run)}
+.stn h3{font-size:1.2rem;margin:.4rem 0 .2rem}
+.stn .q{font-size:.82rem;color:var(--muted);font-weight:600}
+.stn p{font-size:.9rem;margin:.35rem 0 0;line-height:1.4}
+.stn.off{opacity:.35;filter:grayscale(1)}
+.stn.off::after{content:"Cannot be built";position:absolute;top:-.7rem;right:.7rem;background:var(--paper);padding:0 .4rem;font-size:.75rem;font-weight:700;color:var(--bad)}
+.stn.removed{opacity:.5;border-style:dashed}
+.stn.removed::after{content:"Switched off";position:absolute;top:-.7rem;right:.7rem;background:var(--paper);padding:0 .4rem;font-size:.75rem;font-weight:700;color:var(--ink)}
+.empty{border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.85rem;padding:1rem;text-align:center}
+#links{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+#links path{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+#links .badge circle{stroke:#fff;stroke-width:2}
+#links .badge text{fill:#fff;font:700 12px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central}
+#links .dim{opacity:.12}
+#links .cut path{stroke-dasharray:6 7}
+
+/* dependency list */
+.deps{margin-bottom:2.5rem!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:.4rem 2rem;margin:1rem 0 0;padding:0;list-style:none}
+.deps li{display:grid;grid-template-columns:1.9rem 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.deps .n{width:1.6rem;height:1.6rem;border-radius:50%;color:#fff;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.deps b{font-weight:700}
+
+/* phase detail */
+.phase{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:2.5rem;align-items:start}
+.phase .why{border-top:6px solid;padding-top:1rem}
+.phase.c .why{border-color:var(--crawl)}.phase.w .why{border-color:var(--walk)}.phase.r .why{border-color:var(--run)}
+.phase .why h2{margin-bottom:.8rem}
+.phase .why p{font-size:1rem}
+.phase .wc{font-size:.8rem;color:var(--muted)}
+.detail td:first-child{width:30%}
+.detail td:first-child b{display:block;font-size:1.02rem}
+.detail .k{display:block;font-size:.78rem;color:var(--muted);font-weight:650;margin-top:.15rem}
+
+/* actual timeline */
+.tl{display:grid;grid-template-columns:230px repeat(28,1fr);font-size:.82rem;align-items:center;row-gap:6px;min-width:900px}
+.tl .yr{grid-row:1;border-left:1px solid var(--rule);padding:0 0 .3rem .3rem;color:var(--muted);font-weight:650}
+.tl .nm{grid-column:1;font-weight:600;padding-right:.8rem}
+.tl .bar-x{height:14px;border-radius:7px}
+.tl .ev{grid-column:2/-1;height:1px}
+.gaps li{margin-bottom:.5rem}
+@media (max-width:820px){.phase{grid-template-columns:1fr;gap:1rem}}
+@media print{
+  .test{display:none}
+  .map{min-width:0}
+  .stn.off,.stn.removed{opacity:1;filter:none}
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>What DBS had to build first</h1>
+    <p class="lede">Eight initiatives from DBS Bank's 2014–2020 transformation, sequenced by what each one needs in order to work. Each link on the map is a dependency, numbered and explained below it.</p>
+  </header>
+
+  <div class="test noprint" role="group" aria-label="Dependency test">
+    <p>Dependency test: switch off a Crawl initiative.</p>
+    <button type="button" data-cut="C1" aria-pressed="false">Switch off C1</button>
+    <button type="button" data-cut="C2" aria-pressed="false">Switch off C2</button>
+    <button type="button" data-cut="" aria-pressed="true">Show everything</button>
+  </div>
+  <p class="test-out noprint" id="testOut" aria-live="polite"></p>
+
+  <div class="map-scroll">
+  <div class="map" id="map">
+    <svg id="links" aria-hidden="true"></svg>
+    <div class="phase-h ph-c"><b>Crawl</b><span>Foundation, 2014–2018</span></div>
+    <div class="phase-h ph-w"><b>Walk</b><span>Limited deployment, 2015–2019</span></div>
+    <div class="phase-h ph-r"><b>Run</b><span>Scale, 2017–2020</span></div>
+
+    <div class="lane-l" style="grid-row:2">Infrastructure and APIs</div>
+    <article class="stn c" id="C1" style="grid-row:2;grid-column:2">
+      <span class="id c">C1</span><span class="q"> 2014 Q4 – 2018 Q4</span>
+      <h3>Cloud &amp; Automation Rebuild</h3>
+      <p>Moves applications to cloud-ready, automated infrastructure with a middleware layer over core banking.</p>
+    </article>
+    <article class="stn w" id="W2" style="grid-row:2;grid-column:4">
+      <span class="id w">W2</span><span class="q"> 2017 Q1 – 2017 Q4</span>
+      <h3>API Developer Platform</h3>
+      <p>155 APIs opened to partners in Singapore only.</p>
+    </article>
+    <article class="stn r" id="R2" style="grid-row:2;grid-column:6">
+      <span class="id r">R2</span><span class="q"> 2017 Q4 – 2018 Q4</span>
+      <h3>Ecosystem Marketplaces</h3>
+      <p>Banking built into car, property and electricity marketplaces run with partners.</p>
+    </article>
+
+    <div class="lane-l" style="grid-row:3">Mobile-only bank</div>
+    <div class="empty" style="grid-row:3;grid-column:2">No Crawl work of its own: this lane runs on C1 and C2</div>
+    <article class="stn w" id="W1" style="grid-row:3;grid-column:4">
+      <span class="id w">W1</span><span class="q"> 2015 Q3 – 2017 Q2</span>
+      <h3>digibank India Launch</h3>
+      <p>A mobile-only bank tested in one market, with an AI assistant answering customers.</p>
+    </article>
+    <article class="stn r" id="R1" style="grid-row:3;grid-column:6">
+      <span class="id r">R1</span><span class="q"> 2017 Q3 – 2018 Q4</span>
+      <h3>digibank Indonesia Scale-Out</h3>
+      <p>The India model replicated in a second large market.</p>
+    </article>
+
+    <div class="lane-l" style="grid-row:4">Engineering, data and AI</div>
+    <article class="stn c" id="C2" style="grid-row:4;grid-column:2">
+      <span class="id c">C2</span><span class="q"> 2014 Q4 – 2017 Q4</span>
+      <h3>Engineering Insourcing &amp; Agile Teams</h3>
+      <p>Brings technology work in-house and reorganizes engineers into agile teams.</p>
+    </article>
+    <article class="stn w" id="W3" style="grid-row:4;grid-column:4">
+      <span class="id w">W3</span><span class="q"> 2018 Q1 – 2019 Q2 (est.)</span>
+      <h3>ADA Data &amp; AI Platform</h3>
+      <p>A governed, self-service data and machine-learning platform, starting with consumer banking.</p>
+    </article>
+    <article class="stn r" id="R3" style="grid-row:4;grid-column:6">
+      <span class="id r">R3</span><span class="q"> 2019 Q3 – 2020 Q4</span>
+      <h3>Intelligent Banking Nudges</h3>
+      <p>AI-generated, personalized insights sent to every retail customer in Singapore.</p>
+    </article>
+  </div>
+  </div>
+
+  <ol class="deps" id="depList" aria-label="Dependency annotations"></ol>
+</div>
+
+<section class="wrap" aria-labelledby="crawl-h">
+  <div class="phase c">
+    <div class="why">
+      <h2 id="crawl-h">Crawl: why these come first</h2>
+      <p>DBS could not launch anything in Walk until two things existed: infrastructure that new products could be built on quickly, and engineers inside the bank to build them. C1 and C2 do not depend on each other, so they ran in parallel from 2014. Switch off C1 and every Walk initiative loses its platform; switch off C2 and digibank India and ADA lose their builders. DBS's real Crawl ran three to four years, not 6–12 months, which is a planning lesson for any bank copying this sequence.</p>
+      <p class="wc"></p>
+    </div>
+    <table class="detail">
+      <thead><tr><th>Initiative and timing</th><th>Capability it creates for Walk</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id c">C1</span><b>Cloud &amp; Automation Rebuild</b><span class="k">2014 Q4 – 2018 Q4</span></td>
+          <td>Cloud-ready, automated infrastructure and a middleware layer on top of core banking, so new products can launch and release fast.</td>
+          <td>66% of applications cloud-ready by end of 2017 <a href="index.html#s2">[S2]</a> and over 80% by end of 2018 <a href="index.html#s5">[S5]</a>; 100% of applications on DevOps and release cadence up nearly 10x <a href="index.html#s1">[S1]</a>; middleware layer from 2014 <a href="index.html#s15">[S15]</a></td></tr>
+        <tr><td><span class="id c">C2</span><b>Engineering Insourcing &amp; Agile Teams</b><span class="k">2014 Q4 – 2017 Q4</span></td>
+          <td>In-house engineers in agile teams who can build and change products without waiting on outsourced vendors.</td>
+          <td>From 85% outsourced to 85% insourced, with a 1,000-person technology centre in Hyderabad <a href="index.html#s1">[S1]</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="walk-h">
+  <div class="phase w">
+    <div class="why">
+      <h2 id="walk-h">Walk: prove it in one place</h2>
+      <p>Each Walk initiative uses the foundation in one limited setting to prove value before anyone scales it: digibank India in one market, the API platform in Singapore only, ADA in consumer banking first. ADA is a data platform, but it cannot be Crawl: it needs both C1 and C2, and no Crawl initiative may depend on another. Each Walk initiative has one readiness signal that must appear before Run funding is released. Launching all three at once would have spread the new in-house engineering team too thin.</p>
+      <p class="wc"></p>
+    </div>
+    <table class="detail">
+      <thead><tr><th>Initiative and timing</th><th>Crawl dependency and limited scope</th><th>Readiness signal to run</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id w">W1</span><b>digibank India Launch</b><span class="k">2015 Q3 – 2017 Q2</span></td>
+          <td><b>Needs C1 and C2.</b> One market (India), retail savings accounts, mobile-only with no branches.</td>
+          <td>One million customers in the first year without a branch, with an AI assistant handling over 80% of requests without a person <a href="index.html#s11">[S11]</a></td></tr>
+        <tr><td><span class="id w">W2</span><b>API Developer Platform</b><span class="k">2017 Q1 – 2017 Q4</span></td>
+          <td><b>Needs C1.</b> Singapore only: 155 APIs across more than 20 categories.</td>
+          <td>More than 50 partner collaborations live at launch, including AIG, McDonald's and foodpanda <a href="index.html#s1">[S1]</a> <a href="index.html#s12">[S12]</a></td></tr>
+        <tr><td><span class="id w">W3</span><b>ADA Data &amp; AI Platform</b><span class="k">2018 Q1 – 2019 Q2, our estimate</span></td>
+          <td><b>Needs C1 and C2.</b> Starts with consumer banking: data ingestion, governance, quality and model management.</td>
+          <td>Several business lines run their data and AI work on one governed platform <a href="index.html#s10">[S10]</a>, described by DBS as its "single source of truth" <a href="index.html#s9">[S9]</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="run-h">
+  <div class="phase r">
+    <div class="why">
+      <h2 id="run-h">Run: scale it and change the organization</h2>
+      <p>Run initiatives take a proven Walk result across markets or the whole customer base, and each one needs the organization to change, not just the technology. digibank Indonesia replicates the India template and moves account opening from branches to agents. Ecosystem Marketplaces turns the API platform into businesses run with partners, under a new brand promise. Intelligent Banking Nudges puts AI in front of every retail customer, so it needs ADA's governed data and a named risk owner before launch. None of these could have gone first.</p>
+      <p class="wc"></p>
+    </div>
+    <table class="detail">
+      <thead><tr><th>Initiative and timing</th><th>Walk initiative it scales and full scope</th><th>Organizational change required</th></tr></thead>
+      <tbody>
+        <tr><td><span class="id r">R1</span><b>digibank Indonesia Scale-Out</b><span class="k">2017 Q3 – 2018 Q4</span></td>
+          <td><b>Scales W1.</b> The India model in a second large market, aiming for 3.5 million customers within five years <a href="index.html#s13">[S13]</a>; reported with India in DBS's annual report <a href="index.html#s20">[S20]</a>.</td>
+          <td>Account opening moves from branches to agents who verify customers' biometrics <a href="index.html#s13">[S13]</a>; a local head of digital banking runs the product <a href="index.html#s13">[S13]</a></td></tr>
+        <tr><td><span class="id r">R2</span><b>Ecosystem Marketplaces</b><span class="k">2017 Q4 – 2018 Q4</span></td>
+          <td><b>Scales W2.</b> Banking built into car, property and electricity marketplaces, plus partner cross-referrals <a href="index.html#s1">[S1]</a>.</td>
+          <td>The brand repositions from banking to everyday life: "Live more, Bank less," May 2018 <a href="index.html#s5">[S5]</a>. Partners are managed as businesses, not referral channels; this is our reading, since the sources do not name the team that runs them.</td></tr>
+        <tr><td><span class="id r">R3</span><b>Intelligent Banking Nudges</b><span class="k">2019 Q3 – 2020 Q4</span></td>
+          <td><b>Scales W3</b>, delivered through the digibank app proven in W1. 13 million personalized insights a month in 2020 <a href="index.html#s8">[S8]</a>.</td>
+          <td>Advisors and relationship managers work from AI-generated prompts <a href="index.html#s14">[S14]</a>; every customer-facing model needs a named risk owner (see <a href="raci.html#D7">RACI D7</a>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="actual-h">
+  <h2 id="actual-h">When DBS actually did it</h2>
+  <p class="prose muted">The map sequences by dependency. This strip shows the real dates from the sources. Run work in Indonesia and marketplaces started before ADA, which is why the <a href="dashboard.html">Q4 2017 dashboard</a> shows Intelligent Banking as the blocked initiative. The striped bar is our estimate.</p>
+  <div class="map-scroll"><div class="tl" id="tl"></div></div>
+</section>
+
+<section class="wrap" aria-labelledby="gaps-h">
+  <h2 id="gaps-h">Where the public record is thin</h2>
+  <ul class="gaps prose">
+    <li>None of the public sources we found date ADA's launch. W3's 2018 Q1 – 2019 Q2 range is our estimate, based on DBS describing AI as a core capability from 2018 and ADA appearing in its 2021 annual report.</li>
+    <li>Sources disagree on cloud progress at the end of 2017: the MIT CISR case reports 80% of applications moved to the cloud, while DBS's 2017 annual report says 66% were cloud-ready. We use the annual report.</li>
+    <li>C1 had no announced end date. We end it at 2018 Q4, when DBS reported more than 80% of applications cloud-ready <a href="index.html#s5">[S5]</a>.</li>
+    <li>DBS reports digibank customers in India and Indonesia as one combined figure from 2018 onward, so Indonesia's own customer count after launch is not public.</li>
+    <li>No source names the team that runs the marketplaces day to day, so R2's organizational change is partly our reading of S1 and S5.</li>
+    <li>S1, published in March 2019, does not date the move to 85% insourcing, so the C2 figure on the Q4 2017 dashboard may describe a slightly later point. The 80%+ AI-assistant figure is dated: S1 takes it from DBS's June 2017 release <a href="index.html#s11">[S11]</a>.</li>
+    <li>Quarter ranges for C1 and C2 start when DBS says re-architecting began (2014). The exact start quarter is our approximation.</li>
+  </ul>
+</section>
+
+<script>
+const DEPS=[
+  ["C1","W1","a mobile-only bank running on cloud-ready, automated infrastructure"],
+  ["C2","W1","an in-house team that builds and changes the digibank app without waiting on vendors"],
+  ["C1","W2","core banking services exposed as APIs through the middleware layer"],
+  ["C1","W3","elastic compute and storage for a bank-wide data platform"],
+  ["C2","W3","in-house data engineers and scientists who run the platform as a service"],
+  ["W1","R1","a proven mobile-only bank template to replicate in a second market"],
+  ["W2","R2","partner access to DBS payments and accounts inside their own customer journeys"],
+  ["W3","R3","governed customer data and model management for the nudge models"],
+  ["W1","R3","a high-usage app channel to deliver nudges to customers"]
+];
+const COL={C:getComputedStyle(document.documentElement).getPropertyValue('--crawl').trim(),
+           W:getComputedStyle(document.documentElement).getPropertyValue('--walk').trim(),
+           R:getComputedStyle(document.documentElement).getPropertyValue('--run').trim()};
+const NAMES={C1:"Cloud & Automation Rebuild",C2:"Engineering Insourcing & Agile Teams",W1:"digibank India Launch",
+  W2:"API Developer Platform",W3:"ADA Data & AI Platform",R1:"digibank Indonesia Scale-Out",R2:"Ecosystem Marketplaces",R3:"Intelligent Banking Nudges"};
+const BADGE_T=[0.62,0.38,0.5,0.3,0.5,0.5,0.5,0.62,0.38];
+
+const list=document.getElementById('depList');
+DEPS.forEach(([a,b,t],i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<span class="n" style="background:${COL[a[0]]}">${i+1}</span><span><b>${a} ${NAMES[a]} → ${b} ${NAMES[b]}:</b> enables ${t}.</span>`;
+  list.appendChild(li);
+});
+
+const svg=document.getElementById('links'), map=document.getElementById('map');
+let cut="";
+function downstream(id){
+  const out=new Set([id]);let grew=true;
+  while(grew){grew=false;for(const [a,b] of DEPS){if(out.has(a)&&!out.has(b)){out.add(b);grew=true}}}
+  out.delete(id);return out;
+}
+function draw(){
+  const mb=map.getBoundingClientRect();
+  svg.setAttribute('width',mb.width);svg.setAttribute('height',mb.height);
+  svg.setAttribute('viewBox',`0 0 ${mb.width} ${mb.height}`);
+  const lost=cut?downstream(cut):new Set();
+  const inCount={},outCount={},inIdx={},outIdx={};
+  DEPS.forEach(([a,b])=>{outCount[a]=(outCount[a]||0)+1;inCount[b]=(inCount[b]||0)+1});
+  let html="";
+  DEPS.forEach(([a,b],i)=>{
+    const A=document.getElementById(a).getBoundingClientRect(),B=document.getElementById(b).getBoundingClientRect();
+    outIdx[a]=(outIdx[a]||0)+1;inIdx[b]=(inIdx[b]||0)+1;
+    const ya=A.top-mb.top+A.height*(outIdx[a]/(outCount[a]+1));
+    const yb=B.top-mb.top+B.height*(inIdx[b]/(inCount[b]+1));
+    const xa=A.right-mb.left, xb=B.left-mb.left, dx=(xb-xa)*.55;
+    const p=[[xa,ya],[xa+dx,ya],[xb-dx,yb],[xb,yb]];
+    const t=BADGE_T[i],u=1-t;
+    const bx=u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0];
+    const by=u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1];
+    const dead=cut&&(a===cut||lost.has(a));
+    const dim=cut&&!dead?" dim":"";
+    html+=`<g class="${dead?'cut':''}${dim}"><path d="M${xa},${ya} C${p[1][0]},${p[1][1]} ${p[2][0]},${p[2][1]} ${xb},${yb}" stroke="${COL[a[0]]}"/>
+      <g class="badge"><circle cx="${bx}" cy="${by}" r="11" fill="${COL[a[0]]}"/><text x="${bx}" y="${by}">${i+1}</text></g></g>`;
+  });
+  svg.innerHTML=html;
+  document.querySelectorAll('.stn').forEach(s=>{
+    s.classList.toggle('removed',s.id===cut);
+    s.classList.toggle('off',lost.has(s.id));
+  });
+}
+const out=document.getElementById('testOut');
+document.querySelectorAll('.test button').forEach(btn=>btn.addEventListener('click',()=>{
+  cut=btn.dataset.cut;
+  document.querySelectorAll('.test button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  if(!cut){out.textContent="";}
+  else{
+    const lost=[...downstream(cut)].sort();
+    const survive=["W1","W2","W3","R1","R2","R3"].filter(x=>!lost.includes(x));
+    out.textContent=`Without ${cut}, these cannot be built: ${lost.join(", ")}.`+(survive.length?` Still possible: ${survive.join(", ")}.`:" Nothing in Walk or Run survives.");
+  }
+  draw();
+}));
+window.addEventListener('resize',draw);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw)}
+draw();
+
+/* actual timeline: quarters 2014Q1..2020Q4 = 28 columns */
+const TL=[["C1","2014Q4","2018Q4"],["C2","2014Q4","2017Q4"],["W1","2015Q3","2017Q2"],["W2","2017Q1","2017Q4"],
+  ["W3","2018Q1","2019Q2",true],["R1","2017Q3","2018Q4"],["R2","2017Q4","2018Q4"],["R3","2019Q3","2020Q4"]];
+const q=s=>(+s.slice(0,4)-2014)*4+(+s.slice(5))-1;
+const tl=document.getElementById('tl');
+let th="";for(let y=0;y<7;y++)th+=`<div class="yr" style="grid-column:${2+y*4}/span 4">${2014+y}</div>`;
+TL.forEach(([id,s,e,est],i)=>{
+  const row=i+2;
+  th+=`<div class="nm" style="grid-row:${row}"><span class="id ${id[0].toLowerCase()}">${id}</span> ${NAMES[id]}</div>`;
+  th+=`<div class="bar-x" title="${s} to ${e}" style="grid-row:${row};grid-column:${2+q(s)}/${3+q(e)};background:${est?'repeating-linear-gradient(90deg,'+COL[id[0]]+' 0 8px,transparent 8px 12px)':COL[id[0]]}"></div>`;
+});
+tl.innerHTML=th;
+document.querySelectorAll('.wc').forEach(el=>{const n=el.previousElementSibling.textContent.trim().split(/\s+/).length;el.textContent=n+' words (target 75–100)';});
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">Group 6, ISM 6346 Digital Business Transformation, Week 6. A student analysis built from public sources; not affiliated with or endorsed by DBS Bank. Sources are listed on the <a href="index.html#sources">About us</a> page.</div></footer>
+</body>
+</html>
