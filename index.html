@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us: Group 6, DBS transformation roadmap</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7F4; --card:#FFFFFF; --ink:#1D2633; --muted:#5A6472; --rule:#D8DCD4; --soft:#EDEFEA;
+  --crawl:#2D5D7B; --walk:#2F8A7A; --run:#7A4EA3;
+  --crawl-t:#E4ECF2; --walk-t:#E2F1EE; --run-t:#EEE7F5;
+  --ok:#2E7D4F; --warn:#A8670E; --bad:#B3261E; --none:#8A93A0;
+  --ok-t:#E3F1E8; --warn-t:#F8EDDA; --bad-t:#F7E1DF;
+  --focus:#1F6FEB;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;
+  font-variant-numeric:tabular-nums;font-stretch:100%}
+a{color:var(--crawl);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-stretch:72%;line-height:1.05;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:750}
+h2{font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.35rem}
+p{margin:0 0 1rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.prose{max-width:68ch}
+.lede{font-size:1.2rem;color:var(--muted);max-width:60ch;margin-top:1rem}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+
+/* site bar */
+.bar{border-bottom:1px solid var(--rule);background:var(--card)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.brand-mark{display:inline-flex;gap:3px}
+.brand-mark i{display:block;width:9px;height:22px;border-radius:5px}
+.brand-mark i:nth-child(1){background:var(--crawl)}.brand-mark i:nth-child(2){background:var(--walk);height:16px;align-self:end}.brand-mark i:nth-child(3){background:var(--run);height:10px;align-self:end}
+.brand small{font-weight:500;color:var(--muted);margin-left:.15rem}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);padding:.45rem .75rem;border-radius:6px;font-weight:550}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -3px 0 var(--ink)}
+
+/* chips */
+.id{display:inline-flex;align-items:center;justify-content:center;min-width:2.1rem;height:1.5rem;padding:0 .4rem;border-radius:999px;
+  font-weight:700;font-size:.8rem;color:#fff;font-stretch:90%}
+.id.c{background:var(--crawl)}.id.w{background:var(--walk)}.id.r{background:var(--run)}.id.d{background:var(--ink)}.id.m{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tag{display:inline-block;font-size:.75rem;font-weight:650;padding:.1rem .5rem;border-radius:4px;background:var(--soft);color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:.35rem;font-weight:650;font-size:.85rem}
+.status::before{content:"";width:.7rem;height:.7rem;display:inline-block}
+.status.ok{color:var(--ok)}.status.ok::before{background:var(--ok);border-radius:50%}
+.status.warn{color:var(--warn)}.status.warn::before{background:var(--warn);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.status.bad{color:var(--bad)}.status.bad::before{background:var(--bad)}
+.status.none{color:var(--none)}.status.none::before{border:2px solid var(--none);border-radius:50%;width:.6rem;height:.6rem}
+
+/* tables */
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--rule)}
+thead th{font-size:.85rem;color:var(--muted);font-weight:650;border-bottom:2px solid var(--ink)}
+
+section{padding:3rem 0}
+section+section{border-top:1px solid var(--rule)}
+.foot{border-top:1px solid var(--rule);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.875rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .bar .nav,.noprint{display:none!important}
+  body{background:#fff}
+  section{padding:1.2rem 0;break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>DBS transformation roadmap <small>Group 6</small></a>
+  <nav class="nav" aria-label="Project pages"><a href="index.html" aria-current="page">About us</a><a href="roadmap.html">Roadmap</a><a href="raci.html">Decision rights (RACI)</a><a href="dashboard.html">QBR dashboard</a></nav>
+</div></header>
+<main>
+<style>
+.hero{padding:3.5rem 0 2.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.4rem)}
+.route{list-style:none;margin:0;padding:0;border-left:6px solid var(--ink);border-radius:3px}
+.route li{position:relative;padding:.2rem 0 1.2rem 1.4rem}
+.route li::before{content:"";position:absolute;left:-14px;top:.35rem;width:22px;height:22px;border-radius:50%;background:var(--card);border:6px solid}
+.route li.c::before{border-color:var(--crawl)}.route li.w::before{border-color:var(--walk)}.route li.r::before{border-color:var(--run)}
+.route a{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.route a:hover{text-decoration:underline}
+.route span{display:block;color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.member{display:grid;grid-template-columns:72px 1fr;gap:1rem;align-items:start}
+.avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:750;font-size:1.5rem;font-stretch:80%}
+.member h3{margin:0 0 .15rem}
+.member .role{font-weight:650;font-size:.9rem;margin-bottom:.4rem}
+.member p{font-size:.95rem;margin:0}
+.todo{background:var(--warn-t);border-radius:4px;padding:0 .25rem}
+.benefits{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.benefits li{padding:1rem 1.1rem;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.benefits b{display:block;margin-bottom:.2rem}
+.novelty{font-size:1.08rem;line-height:1.6;max-width:70ch}
+.wc{font-size:.8rem;color:var(--muted)}
+.check td,.check th{text-align:center}
+.check td:first-child,.check th:first-child{text-align:left}
+.yes{color:var(--ok);font-weight:700}
+.src{list-style:none;padding:0;margin:0;columns:2;column-gap:2.5rem}
+.src li{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid var(--rule);font-size:.92rem;display:grid;grid-template-columns:2.6rem 1fr}
+.src li:target{background:var(--warn-t)}
+.src b{font-weight:700}
+@media (max-width:860px){.hero,.two{grid-template-columns:1fr}.src{columns:1}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>How DBS sequenced its transformation, and who owned each call</h1>
+      <p class="lede">Group 6 rebuilt DBS Bank's 2014–2020 digital transformation as a roadmap, a decision-rights matrix and a quarterly review dashboard, using only what DBS and published case studies say.</p>
+    </div>
+    <ol class="route" aria-label="The three deliverables">
+      <li class="c"><a href="roadmap.html">Roadmap</a><span>Eight initiatives in Crawl, Walk and Run, with the nine dependencies between them</span></li>
+      <li class="w"><a href="raci.html">Decision rights (RACI)</a><span>Seven recurring decisions, each with one accountable owner</span></li>
+      <li class="r"><a href="dashboard.html">QBR dashboard</a><span>A one-page Q4 2017 review a steering committee can read in ten minutes</span></li>
+    </ol>
+  </header>
+</div>
+
+<section class="wrap" aria-labelledby="team-h">
+  <h2 id="team-h">The team</h2>
+  <div class="team">
+    <div class="member">
+      <div class="avatar" style="background:var(--crawl)" aria-hidden="true">KS</div>
+      <div><h3>Kamil Szmyglewski</h3><p class="role">Member A: Roadmap Sequencer and Site Editor</p>
+      <p>Kamil owned the roadmap. He chose the DBS case, sequenced its eight initiatives into Crawl, Walk and Run, and wrote the dependency logic behind each phase. As Site Editor he runs the team's repository, kept the source log and ran the consistency check across all three pages.</p></div>
+    </div>
+    <div class="member">
+      <div class="avatar" style="background:var(--walk)" aria-hidden="true">WM</div>
+      <div><h3>William Mullarkey</h3><p class="role">Member B: Governance Designer</p>
+      <p>William has done governance work at TikTok, e-commerce fraud work at Specialized Bicycles and operations work with the United States Olympic &amp; Paralympic Committee. He owned the decision-rights matrix: seven recurring decisions, each with one accountable owner and the process that enforces it.</p></div>
+    </div>
+    <div class="member">
+      <div class="avatar" style="background:var(--run)" aria-hidden="true">TG</div>
+      <div><h3>Troy Gonzalez</h3><p class="role">Member C: Dashboard Designer</p>
+      <p>Marketing director and administrative assistant at a private K-12 school, where he runs admissions marketing and launched the school's first AI chatbot. Before that he worked as a loan officer and loan processor in mortgage lending, which shaped how this team assigned risk ownership for customer-facing AI. He owned the QBR dashboard: eight metrics across Crawl, Walk and Run, one overall verdict and three decisions drawn from the decision-rights matrix.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="aud-h">
+  <div class="two">
+    <div>
+      <h2 id="aud-h">Who this is for</h2>
+      <p class="prose">The chief operating officer of a US regional bank with roughly $50 billion in assets, who has been asked to bring the board a three-year digital plan. She knows DBS is the bank everyone cites. She needs to know what DBS built first, who in the bank owned each recurring decision, and how its leaders could tell in any quarter whether the plan was working, so she can defend her own sequence when the board asks to start with the AI.</p>
+    </div>
+    <div>
+      <h2>What she can do with it</h2>
+      <ul class="benefits">
+        <li><b>See what to defer if the foundation slips.</b>The <a href="roadmap.html">roadmap's</a> dependency test shows that switching off the cloud rebuild leaves nothing in Walk or Run, while switching off insourcing still leaves the API platform and marketplaces.</li>
+        <li><b>Name an owner before the first dispute.</b>The <a href="raci.html#D7">RACI</a> shows who signs off a customer-facing AI model (the Chief Risk Officer) and what process stops an unapproved model reaching customers.</li>
+        <li><b>Decide in one meeting whether to fund the next phase.</b>The <a href="dashboard.html">dashboard</a> leads with one amber verdict and three decisions, each already assigned to an accountable executive.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="nov-h">
+  <h2 id="nov-h">What we added</h2>
+  <p class="novelty" id="novelty">We built this for a COO who has to defend a sequence, not admire one. Kamil put ADA, DBS's data platform, in Walk even though no public source dates its launch, because Intelligent Banking cannot run without governed data; the roadmap's dependency test and the dashboard's "Blocked by W3" flag show what that ordering protects. William gave every RACI row an "enforced by" column naming what in DBS's process makes the decision stick, the same test our repository applies to every merge. Troy's mortgage-lending work, where every credit decision has a named risk owner, shaped D7, which makes the Chief Risk Officer accountable for customer-facing AI. Every current dashboard value is a published end-of-2017 figure, every target we set carries an asterisk, and where sources disagreed on cloud progress (80% against 66%), we used the annual report and said so. We also flag that DBS's Crawl took three to four years, not the 6–12 months most templates assume.</p>
+  <p class="wc" id="wc"></p>
+</section>
+
+<section class="wrap" aria-labelledby="chk-h">
+  <h2 id="chk-h">Consistency check</h2>
+  <p class="prose muted">Every initiative carries the same ID and name on all three pages, every RACI decision maps to a roadmap initiative, and every dashboard decision comes from the RACI.</p>
+  <div style="overflow-x:auto">
+  <table class="check">
+    <thead><tr><th>Initiative</th><th>Roadmap</th><th>RACI decisions</th><th>Dashboard metrics</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><span class="id c">C1</span> Cloud &amp; Automation Rebuild</td><td class="yes">Crawl</td><td>D2</td><td>Applications cloud-ready</td><td>S2, S1, S15</td></tr>
+      <tr><td><span class="id c">C2</span> Engineering Insourcing &amp; Agile Teams</td><td class="yes">Crawl</td><td>D4</td><td>Technology work done by in-house staff</td><td>S1</td></tr>
+      <tr><td><span class="id w">W1</span> digibank India Launch</td><td class="yes">Walk</td><td>D1, D4, D6, D7</td><td>India customers; AI-assistant resolution rate</td><td>S1, S11, S18</td></tr>
+      <tr><td><span class="id w">W2</span> API Developer Platform</td><td class="yes">Walk</td><td>D1, D2, D4, D5</td><td>Partner collaborations live</td><td>S1, S12</td></tr>
+      <tr><td><span class="id w">W3</span> ADA Data &amp; AI Platform</td><td class="yes">Walk</td><td>D1, D2, D3, D4</td><td>Status: not started (dashboard decision D1)</td><td>S9, S10</td></tr>
+      <tr><td><span class="id r">R1</span> digibank Indonesia Scale-Out</td><td class="yes">Run</td><td>D6</td><td>Indonesia customers</td><td>S20, S13</td></tr>
+      <tr><td><span class="id r">R2</span> Ecosystem Marketplaces</td><td class="yes">Run</td><td>D5</td><td>Status: starting (the two outcome measures cover all phases)</td><td>S1, S5</td></tr>
+      <tr><td><span class="id r">R3</span> Intelligent Banking Nudges</td><td class="yes">Run</td><td>D3, D7</td><td>Status: blocked by W3</td><td>S8, S14</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:.8rem">Dashboard decisions D1, D3 and D6 are rows on the <a href="raci.html">RACI</a>, not new decisions.</p>
+</section>
+
+<section class="wrap" aria-labelledby="sources">
+  <h2 id="sources">Sources</h2>
+  <p class="prose muted">Annual reports and case studies are the primary sources for every initiative. Press releases and news articles only support dates and figures.</p>
+  <ol class="src">
+    <li id="s1"><b>S1</b><span>Sia, Weill &amp; Xu, <a href="https://cisr.mit.edu/publication/MIT_CISRwp436_DBS-FutureReadyEnterprise_SiaWeillXu">"DBS: From the 'World's Best Bank' to Building the Future-Ready Enterprise,"</a> MIT CISR Working Paper No. 436 (March 2019). GANDALF, insourcing, digibank India, API platform, marketplaces; quotes Daniel Li, Head of API Partnerships.</span></li>
+    <li id="s2"><b>S2</b><span>DBS Annual Report 2017, <a href="https://dbs.com/annualreports/2017/letter-from-chairman-and-ceo.html">Letter from the Chairman and CEO</a>. 66% of applications cloud-ready at end of 2017.</span></li>
+    <li id="s3"><b>S3</b><span>DBS Annual Report 2017, <a href="https://www.dbs.com/annualreports/2017/pdfs/business-model/DBS-AR17-22-23.pdf">pp. 22–23</a>. Digital customers: 63% of income, cost-income 36% vs 58%, ROE 27% vs 18%.</span></li>
+    <li id="s4"><b>S4</b><span>DBS Annual Report 2017, <a href="https://www.dbs.com/annualreports/2017/pdfs/performance/DBS-AR17-38-41.pdf">pp. 38–41</a>. Balanced scorecard: 40% traditional, 20% digital, 40% focus areas.</span></li>
+    <li id="s5"><b>S5</b><span>DBS Annual Report 2018, <a href="https://www.dbs.com/annualreports/2018/letter-from-the-chairman-and-ceo.html">Letter from the Chairman and CEO</a>. Over 80% cloud-ready at end of 2018; "Live more, Bank less," May 2018.</span></li>
+    <li id="s6"><b>S6</b><span>DBS Annual Report 2018, <a href="https://dbs.com/annualreports/2018/cbg-head-reflections.html">Consumer Banking head's reflections</a>. 2.3 million digital customers acquired in India.</span></li>
+    <li id="s7"><b>S7</b><span>DBS Annual Report 2018, <a href="https://www.dbs.com/annualreports/2018/cio-statement.html">CIO statement</a>. Platform operating model and two-in-a-box leadership from 2018.</span></li>
+    <li id="s8"><b>S8</b><span>DBS Annual Report 2020, <a href="https://www.dbs.com/annualreports/2020/consumer-banking-wealth-management.html">Consumer Banking/Wealth Management</a>. 13 million Intelligent Banking insights a month.</span></li>
+    <li id="s9"><b>S9</b><span>DBS Annual Report 2021, <a href="https://www.dbs.com/annualreports/2021/cio-statement.html">CIO statement</a>. ADA as the bank's governed "single source of truth."</span></li>
+    <li id="s10"><b>S10</b><span>Forrester, <a href="https://www.forrester.com/blogs/how-dbs-has-optimized-operating-model-governance-and-people-enablement-to-ensure-success-of-their-enterprise-data-platform">"How DBS Has Optimized Its Operating Model, Governance, and People Enablement…"</a> ADA's operating model and adoption across business lines.</span></li>
+    <li id="s11"><b>S11</b><span>DBS, <a href="https://dbs.com/newsroom/DBS_launches_Indias_first_mobile_only_bank_heralds_WhatsApp_moment_in_banking">digibank India launch</a> (26 Apr 2016) and <a href="https://dbs.com/media/digital-bank/banking-without-branches-dbs-digibank-india-gains-1m-customers-in-a-year.page">one million customers in a year</a> (8 Jun 2017; AI assistant handles over 80% of requests; five million projected by 2021).</span></li>
+    <li id="s12"><b>S12</b><span>DBS, <a href="https://www.dbs.com/newsroom/Reimagining_banking_DBS_launches_worlds_largest_banking_API_developer_platform">API developer platform launch</a> (2 Nov 2017). 155 APIs, 50+ collaborations.</span></li>
+    <li id="s13"><b>S13</b><span>digibank Indonesia: <a href="https://dbs.com/newsroom/DBS_launches_digibank_an_entire_bank_in_the_phone_in_Indonesia">DBS launch release</a> (29 Aug 2017); <a href="https://digitalnewsasia.com/business/dbs-bank-launches-digibank-indonesia">Digital News Asia</a> (13,000 users, 3.5 million target); <a href="https://www.thejakartapost.com/news/2017/08/30/dbs-offers-signature-less-service-to-open-bank-account.html">Jakarta Post</a> (agent biometric checks); <a href="https://en.dailysocial.id/post/bank-dbs-inaugurates-the-online-banking-application-digibank-aiming-for-35-million-customers-by-2022">DailySocial</a> (local head of digital banking).</span></li>
+    <li id="s14"><b>S14</b><span>DBS, <a href="https://www.dbs.com/newsroom/DBS_doubles_down_on_intelligent_banking_amid_still_surging_digital_adoption">Intelligent Banking</a> (21 Sep 2020) and <a href="https://dbs.com/newsroom/DBS_to_invest_SGD_300_million_next_year_to_further_bolster_digital_and_Intelligent_Banking_capabilities">extension to advisors and relationship managers</a> (2 Nov 2021).</span></li>
+    <li id="s15"><b>S15</b><span>IMD, <a href="https://www.imd.org/research-knowledge/customer-centricity/case-studies/dbs-a-damn-bloody-slow-to-best-digital-bank-in-the-world/">"DBS (A): 'Damn bloody slow' to best digital bank in the world."</a> Middleware layer from 2014.</span></li>
+    <li id="s16"><b>S16</b><span>Global Finance, <a href="https://www.gfmag.com/magazine/june-2020/dbs-paul-cobban">interview with Paul Cobban</a>, Chief Data &amp; Transformation Officer (June 2020).</span></li>
+    <li id="s17"><b>S17</b><span>McKinsey, <a href="https://mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/rewired-in-action/dbs-transforming-a-banking-leader-into-a-technology-leader">"DBS: Transforming a banking leader into a technology leader."</a> 33 platforms, each with two-in-a-box leadership.</span></li>
+    <li id="s18"><b>S18</b><span>Kasisto, <a href="https://prnewswire.com/news-releases/dbs-leverages-kasistos-conversational-ai-platform-to-launch-digibank-an-entire-bank-in-the-phone-in-indonesia-300516273.html">digibank Indonesia release</a> (Sep 2017). About 1.5 million digibank India customers to date.</span></li>
+    <li id="s19"><b>S19</b><span>DBS Annual Report 2018, <a href="https://www.dbs.com/annualreports/2018/cro-statement.html">CRO statement</a>. Cyber security, data protection and analytics-based credit underwriting.</span></li>
+    <li id="s20"><b>S20</b><span>DBS Annual Report 2018, <a href="https://www.dbs.com/annualreports/2018/downloads/FA_DBS_AR18_64-65-how-we-use-our-resources.pdf">pp. 64–65</a>. digibank customers in India and Indonesia; footholds in both markets.</span></li>
+  </ol>
+</section>
+<script>
+const n=document.getElementById('novelty').textContent.trim().split(/\s+/).length;
+document.getElementById('wc').textContent=n+' words (target 100–200).';
+</script>
+
+</main>
+<footer class="foot"><div class="wrap">Group 6, ISM 6346 Digital Business Transformation, Week 6. A student analysis built from public sources; not affiliated with or endorsed by DBS Bank. Sources are listed on the <a href="index.html#sources">About us</a> page.</div></footer>
+</body>
+</html>
