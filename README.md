@@ -19,4 +19,4 @@ Member A (Kamil) also holds the Site Editor duties: repository setup, source log
 
 - `main` is protected. Every page reaches it through a pull request approved by a teammate other than its author.
 - Branch names: `roadmap-page`, `raci-page`, `about-page`, `dashboard-page`.
-- Reviewer rotation: Kamil's PRs are reviewed by William, William's by Troy, Troy's by Kamil.consistency table on the About us page still holds.
+- Reviewer rotation: Kamil's PRs are reviewed by William, William's by Troy, Troy's by Kamil.
